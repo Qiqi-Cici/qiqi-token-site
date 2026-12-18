@@ -44,7 +44,7 @@
   --sans:"IBM Plex Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:190px}
+html{scroll-behavior:auto;scroll-padding-top:190px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -810,6 +810,45 @@ function setScrollPad(){
   document.documentElement.style.scrollPaddingTop=(tb.offsetHeight+(desktop?ct.offsetHeight:0)+12)+'px';
 }
 window.addEventListener('resize',setScrollPad);
+/* In-page anchors: jump instantly to the computed document position.
+   Native fragment scrolling stalls going up to #all because that target is
+   the sticky controls bar — once scrolled past, it sits stuck under the
+   topbar, so the browser treats its stuck position as the destination and
+   barely moves. Derive #all's natural position from the (non-sticky)
+   section right after it instead, and offset by the sticky bars' height. */
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;
+  var id=a.getAttribute('href').slice(1);
+  if(!id)return;
+  var el=document.getElementById(id);
+  if(!el)return;
+  e.preventDefault();
+  setScrollPad();
+  var pad=parseFloat(document.documentElement.style.scrollPaddingTop)||190;
+  var docTop;
+  if(id==='top'){
+    docTop=pad;
+  }else if(el.classList.contains('controls')&&el.nextElementSibling){
+    docTop=el.nextElementSibling.getBoundingClientRect().top+window.scrollY-el.offsetHeight;
+  }else{
+    docTop=el.getBoundingClientRect().top+window.scrollY;
+  }
+  var y=Math.max(0,Math.round(docTop-pad));
+  var root=document.documentElement,prev=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  window.scrollTo(0,y);
+  root.style.scrollBehavior=prev;
+  try{
+    var url=location.pathname+location.search+'#'+id;
+    if(location.hash==='#'+id)history.replaceState(null,'',url);
+    else history.pushState(null,'',url);
+  }catch(err){/* sandboxed iframe may block history; the jump already happened */}
+  document.querySelectorAll('.top-links a').forEach(function(link){
+    link.classList.toggle('active',link.getAttribute('href')==='#'+id);
+  });
+});
 var spyLinks={};
 document.querySelectorAll('.top-links a').forEach(function(a){spyLinks[a.getAttribute('href').slice(1)]=a});
 if('IntersectionObserver' in window){
