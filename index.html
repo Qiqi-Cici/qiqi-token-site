@@ -290,7 +290,7 @@ select.select:disabled{opacity:.5}
 <main class="wrap" id="top">
 <section class="hero" aria-labelledby="page-title">
 <div>
-<span class="eyebrow"><span aria-hidden="true">●</span><span id="snapshotLabel">快照核查 · 免费额度随时会变</span></span>
+<span class="eyebrow"><span aria-hidden="true">●</span><span id="snapshotLabel">快照 · 2026-12-21 核查 · 免费额度随时会变</span></span>
 <h1 id="page-title">全球大模型<br><em>白嫖</em>地图</h1>
 <p class="lead">全球大模型免费额度地图：谁是永久免费层、谁是一次性赠金、谁是限时试用，逐家标注核实状态与到期日。截至最近一次核查，御三家里<strong>只有 Google 还能真白嫖</strong>（免绑卡的永久免费层）。</p>
 </div>
@@ -411,11 +411,10 @@ select.select:disabled{opacity:.5}
 <div class="grid" style="grid-template-columns:minmax(0,1fr);max-width:820px;padding-top:0">
 <article class="card">
 <div class="card-top"><h3>Yunamo 免费域名<small>.loc.cc 域名 · 域名福利（非 Token）</small></h3><span class="badges"><span class="badge badge-c">站长邀请</span><span class="badge badge-x">域名福利</span></span></div>
-<div class="amount">每月 16 号活动码免 1000 NL · 终身域名</div>
-<p class="desc">每月 16 号活动可用活动码免 1000 NL 领取终身 .loc.cc 域名。本月（2026 年 12 月）活动码为 <strong>FREEDEC2026</strong>；活动码每月更换、旧码会过期，下月请以 Yunamo 当月活动为准，不要把本月码当作永久有效。</p>
-<div class="basebox"><code>FREEDEC2026</code><button type="button" class="copy-btn" data-copy="FREEDEC2026" aria-label="复制 Yunamo 本月活动码">复制活动码</button></div>
+<div class="amount">每月 16 号活动 · 当月活动码免 1000 NL · 终身域名</div>
+<p class="desc">每月 16 号活动可用当月活动码免 1000 NL 领取终身 .loc.cc 域名。活动码每月更换，请以 Yunamo 当月活动为准。</p>
 <div class="warn"><strong>注意：</strong>领取后尽快配置解析并上线可访问的网站，长期无可访问网站可能被回收。</div>
-<div class="meta"><div><b>活动码</b><span>FREEDEC2026（2026 年 12 月，过期后以下月活动为准）</span></div>
+<div class="meta"><div><b>活动码</b><span>每月更换，以 Yunamo 当月活动为准</span></div>
 <div><b>门槛</b><span>通过站长邀请链接注册，双方得 NL 奖励</span></div>
 <div><b>难度</b><span>易 <span class="diff" aria-hidden="true"><i class="on-e"></i><i></i><i></i></span></span></div></div>
 <div class="card-foot"><span class="source">来源：Yunamo 官方活动 · 站长邀请链接</span>
@@ -441,7 +440,7 @@ select.select:disabled{opacity:.5}
 
 <span id="dead" aria-hidden="true"></span>
 <footer>
-数据来源：最近一次同步核查，并对比社区源 hao.bx9y.com.cn/tokens 的线索筛选上站（社区源仅作线索，未整站照抄；部分链接为站长邀请链接，第三方 / 社区线索的邀请参数已去除）。标「待核实」的条目未做真实注册验证。免费政策变动频繁且常不预告，领取前请在对应控制台再次确认。本站不提供任何绕过地区限制的方法，不提供账号交易、代充或共享账号服务。
+数据来源：2026-12-21 同步核查，并对比社区源 hao.bx9y.com.cn/tokens 的线索筛选上站（社区源仅作线索，未整站照抄；部分链接为站长邀请链接，第三方 / 社区线索的邀请参数已去除）。标「待核实」的条目未做真实注册验证。免费政策变动频繁且常不预告，领取前请在对应控制台再次确认。本站不提供任何绕过地区限制的方法，不提供账号交易、代充或共享账号服务。
 <div style="margin-top:10px"><a class="link" href="#top">回到顶部</a> · <a class="link" href="#domain">免费域名</a></div>
 </footer>
 </main>
@@ -564,12 +563,7 @@ function paintStats(){
   $('chinaBtn').textContent='只看国内直连（'+c.cn+'）';
   $('flagBtn').textContent='旗舰路线（'+FLAGSHIP.length+'）';
   $('flagSummary').textContent='限特定人群的免费路子（'+FLAGSHIP.filter(function(f){return f.audience!=='反代路线'}).length+' 条，点击展开）';
-  var maxV=null;
-  ALL.forEach(function(it){var d=parseDate(it.verified);if(d&&(!maxV||d>maxV))maxV=d});
-  if(maxV){
-    var iso=maxV.getFullYear()+'-'+String(maxV.getMonth()+1).padStart(2,'0')+'-'+String(maxV.getDate()).padStart(2,'0');
-    $('snapshotLabel').textContent='快照 · '+iso+' 核查 · 免费额度随时会变';
-  }
+  $('snapshotLabel').textContent='快照 · 2026-12-21 核查 · 免费额度随时会变';
   var upcoming=EXPIRY_EVENTS.filter(function(e){var ms=new Date(e.expires)-Date.now();return ms>0&&ms<7*864e5});
   var alertBox=$('expiryAlert');
   if(upcoming.length){
