@@ -190,20 +190,18 @@ button{cursor:pointer}
 .logo-text{overflow:hidden;text-overflow:ellipsis}
 .top-links{display:flex;align-items:center;gap:6px;margin-left:auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:2px}
 .top-links::-webkit-scrollbar{display:none}
-.top-links a{
+.top-links a,.top-links button{
   flex:0 0 auto;text-decoration:none;font-size:13.5px;font-weight:700;
   padding:5px 12px;border-radius:8px;border:1px solid transparent;
-  background:transparent;color:var(--muted);white-space:nowrap;
+  background:transparent;color:var(--muted);white-space:nowrap;font-family:inherit;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;min-height:36px;
   transition:color .2s cubic-bezier(.22,1,.36,1),background-color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1);
 }
-.top-links a:hover{background:var(--surface2);color:var(--ink)}
-.top-links a.active{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-soft-border)}
+.top-links a:hover,.top-links button:hover{background:var(--surface2);color:var(--ink)}
+.top-links a.active,.top-links button.active{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-soft-border)}
 
 /* compact hero so search + filters + first cards reach the first screen */
 .hero{padding:24px 0 4px}
-.eyebrow{display:inline-flex;gap:7px;align-items:center;background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-soft-border);padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:700;line-height:1.4}
-.eyebrow [aria-hidden]{color:var(--brand);font-size:10px}
 h1{font-family:var(--sans);font-size:clamp(28px,3.8vw,42px);line-height:1.16;letter-spacing:-.025em;margin:10px 0 8px;font-weight:800;color:var(--ink)}
 h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 76%,var(--accent) 76%,var(--accent) 96%,transparent 96%)}
 .lead{font-size:15px;color:var(--muted);max-width:760px;margin:0;line-height:1.65}
@@ -375,15 +373,6 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:3px;padding:0
 .btn:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:var(--on-brand)}
 .btn.ghost{background:var(--surface);color:var(--brand);border:1.5px solid var(--brand)}
 .btn.ghost:hover{background:var(--brand-soft);color:var(--brand)}
-.big-card{background:var(--surface);border:1px solid var(--brand-soft-border);border-top:4px solid var(--brand);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);max-width:840px}
-.big-card .badges{margin-top:0}
-.big-card h3{font-size:24px;margin:12px 0 4px;color:var(--ink);letter-spacing:-.015em}
-.price{font-size:25px;font-weight:800;line-height:1.3;margin:14px 0;color:var(--brand);letter-spacing:-.01em}
-.big-card p{font-size:14.5px;color:var(--muted-strong);margin:8px 0;line-height:1.68}
-.big-card p strong{color:var(--ink)}
-.kv{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 14px;font-size:14px;margin:16px 0;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
-.kv dt{color:var(--muted);font-weight:700}
-.kv dd{margin:0;font-weight:600;color:var(--muted-strong);line-height:1.6}
 
 /* details / fold & note boxes */
 details.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:2px 18px;margin:14px 0;box-shadow:var(--shadow-sm)}
@@ -530,7 +519,7 @@ footer{padding:16px 0 calc(32px + max(env(safe-area-inset-bottom,0px),var(--bott
   .hero{padding-top:16px}
   .controls{position:static;padding:10px 12px;background:var(--bg-subtle);border:1px solid var(--line);border-radius:var(--radius);margin-top:12px}
   .topbar-in{min-height:56px;padding:6px 0;gap:10px}
-  .top-links a{min-height:44px;padding:8px 12px;font-size:13px}
+  .top-links a,.top-links button{min-height:44px;padding:8px 12px;font-size:13px}
   .filter-jump{
     display:inline-flex;position:fixed;left:14px;
     bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -554,12 +543,11 @@ footer{padding:16px 0 calc(32px + max(env(safe-area-inset-bottom,0px),var(--bott
   .logo-text{display:none}
   .topbar-in{gap:8px}
   .top-links{gap:4px}
-  .top-links a{padding:8px 10px;font-size:12.5px}
+  .top-links a,.top-links button{padding:8px 10px;font-size:12.5px}
   .top-links a.hide-mobile{display:inline-flex}
   h1{font-size:clamp(26px,8vw,32px);margin:9px 0 8px}
   h1 br{display:none}
   h1 em{margin:0 2px}
-  .eyebrow{font-size:11.5px;padding:3px 8px}
   .lead{font-size:14px;line-height:1.6}
   .hero{padding-top:14px;padding-bottom:2px}
   .controls{padding:10px}
@@ -574,8 +562,6 @@ footer{padding:16px 0 calc(32px + max(env(safe-area-inset-bottom,0px),var(--bott
   .card h3{font-size:18px}
   .section{padding:24px 0 4px}
   h2{font-size:21px}
-  .big-card{padding:18px 16px}
-  .kv{grid-template-columns:68px minmax(0,1fr);gap:7px 10px;font-size:13.5px}
   dialog.wechat-dialog{padding:0}
   dialog.wechat-dialog[open]{align-items:flex-end}
   dialog.wechat-dialog:target:not([open]){align-items:flex-end}
@@ -661,13 +647,12 @@ html{scroll-padding-top:76px}
 <header class="topbar"><div class="wrap topbar-in">
 <a class="logo" href="#top" aria-label="大模型 Token 羊毛福利站 · 回到顶部"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="14" fill="#0e4d33"/><circle cx="32" cy="32" r="19" fill="#f5c542"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0e4d33" text-anchor="middle">T</text></svg></span><span class="logo-text">Token 羊毛福利站</span></a>
 <nav class="top-links" aria-label="页面目录">
-<a href="#all">搜索福利</a><a href="#big3">重点拆解</a><a href="#flagship">旗舰路线</a><a href="#route">薅法路线</a>
+<a href="#all">搜索福利</a><button type="button" class="top-filter" data-nav-filter="china" aria-pressed="false">国模</button><button type="button" class="top-filter" data-nav-filter="big3" aria-pressed="false">御三家</button><a href="#route">薅法路线</a>
 </nav>
 </div></header>
 
 <main class="wrap" id="top">
 <section class="hero" aria-labelledby="page-title">
-<span class="eyebrow"><span aria-hidden="true">●</span><span id="snapshotLabel">核查快照 2026-12-27</span></span>
 <h1 id="page-title">全球大模型<br><em>白嫖</em>地图</h1>
 <p class="lead">永久免费、一次性赠金与限时试用，逐家标注核实状态与到期日。</p>
 </section>
@@ -683,7 +668,7 @@ html{scroll-padding-top:76px}
 <button type="button" class="search-clear" id="qClear" aria-label="清除搜索关键词">×</button><span class="kbd" aria-hidden="true" title="按 / 或 Ctrl/⌘+K 聚焦搜索">/</span>
 </div>
 <select class="select" id="diffSel" aria-label="按难度筛选"><option value="">全部难度</option><option value="easy">易 · 免绑卡</option><option value="medium">中 · 需实名/绑卡</option></select>
-<select class="select" id="typeSel" aria-label="按免费类型筛选"><option value="">全部类型</option><option value="free">永久免费层</option><option value="once">一次性赠金</option><option value="trial">限时试用</option><option value="flagship">旗舰 / 特定人群</option></select>
+<select class="select" id="typeSel" aria-label="按免费类型筛选"><option value="">全部类型</option><option value="free">永久免费层</option><option value="once">一次性赠金</option><option value="trial">限时试用</option></select>
 <select class="select" id="statusSel" aria-label="按核实状态筛选"><option value="">全部状态</option><option value="已核实可领">已核实可领</option><option value="待核实">待核实</option><option value="手动领">手动领</option></select>
 <select class="select" id="sortSel" aria-label="排序方式"><option value="">推荐顺序</option><option value="verified">最近核实优先</option><option value="easy">难度易到难</option><option value="tier">按等级 S→B</option><option value="expiry">到期临近优先</option></select>
 </div>
@@ -693,8 +678,8 @@ html{scroll-padding-top:76px}
 <button type="button" class="chip" data-tier="S" aria-pressed="false">S · 真白嫖</button>
 <button type="button" class="chip" data-tier="A" aria-pressed="false">A · 大额赠金</button>
 <button type="button" class="chip" data-tier="B" aria-pressed="false">B · 小额/试用</button>
-<button type="button" class="chip" id="flagBtn" aria-pressed="false">旗舰路线</button>
-<button type="button" class="chip" id="chinaBtn" aria-pressed="false">只看国内直连</button>
+<button type="button" class="chip" id="chinaBtn" aria-pressed="false">国模</button>
+<button type="button" class="chip" id="bigThreeBtn" aria-pressed="false">御三家</button>
 </div>
 <button type="button" class="chip reset" id="resetBtn">重置筛选</button>
 <span id="count" aria-live="polite"></span>
@@ -718,40 +703,6 @@ html{scroll-padding-top:76px}
 </section>
 
 <div class="alert"><strong>避坑：</strong>Google Cloud $300 试用金不能付 Gemini Developer API；2026-11-16 后新开的试用也不能付 Gemini Platform。</div>
-
-<section class="section" id="big3">
-<div class="section-head"><h2>重点拆解 · Google Gemini</h2></div>
-<article class="big-card">
-<div class="badges"><span class="badge badge-s">S 级 · 真白嫖</span><span class="badge st-ok">已核实可领</span><span class="badge badge-x">难度 易</span></div>
-<h3>Google Gemini</h3>
-<div style="color:var(--muted);font-size:13.5px;font-weight:700">AI Studio / Gemini API</div>
-<div class="price">永久免费层<br><span style="font-size:15px;color:var(--brand)">免绑卡 · 不过期</span></div>
-<p>免费：Gemini Helium（2026-12-18 发布，1M 上下文）、Gemini 4 Hydrogen、Gemini 3.8 / 3.6 Flash、3.5 / 3.1 Flash-Lite、Gemma 4，以及 embedding / TTS / 转录。<strong>不免费</strong>：Gemini 4 Carbon / Neon / Argon、3.1 Pro Preview、Nano Banana 图像、Veo、Lyria。</p>
-<dl class="kv">
-<dt>到期</dt><dd>未公布截止（永久免费层）</dd>
-<dt>最后核实</dt><dd>2026-12-22</dd>
-<dt>限额</dt><dd>以 AI Studio 项目页显示为准（旧参考约 Flash 15 RPM / 1M TPM / 1,500 次/日，太平洋午夜重置）</dd>
-<dt>门槛</dt><dd>Google 账号即可，免绑卡</dd>
-<dt>注意</dt><dd>免费层提示词可能用于改进 Google 产品；无容量保证；大陆访问受限</dd>
-</dl>
-<a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">去领取（AI Studio）↗</a>
-
-</article>
-</section>
-
-<section class="section" id="flagship">
-<div class="section-head"><h2>旗舰模型羊毛追踪</h2></div>
-<details class="fold" id="flagFold">
-<summary id="flagSummary">特定人群免费渠道（11 条）</summary>
-<p class="disclaimer">资格、名额与到期以官方计划页为准。</p>
-<div class="grid" id="flagGrid" style="padding-top:0"></div>
-</details>
-<details class="fold" id="proxyFold">
-<summary>反代路线 · 有封号风险</summary>
-<p class="disclaimer"><strong>风险提示：</strong>反代可能违反平台条款，导致限流或封号，是否使用及风险由你自行承担。</p>
-<div class="grid" id="proxyGrid" style="grid-template-columns:minmax(0,1fr);padding-top:0"></div>
-</details>
-</section>
 
 <section class="section" id="compare">
 <div class="section-head"><h2>三种免费模式对比</h2></div>
@@ -824,7 +775,6 @@ DATA=DATA.filter(function(it){return !(it.expires&&new Date(it.expires)<=Date.no
 FLAGSHIP=FLAGSHIP.filter(function(it){return !(it.expires&&new Date(it.expires)<=Date.now())});
 var ALL=DATA.concat(FLAGSHIP);
 var EXPIRY_EVENTS=[];
-var SNAPSHOT_DATE='2026-12-27';
 var expandedNames={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -926,10 +876,8 @@ function cardHTML(it){
     +'</article>';
 }
 
-/* ---- snapshot, flagship summary & expiry alert: all computed from data ---- */
+/* ---- expiry alert: computed from data ---- */
 function paintStats(){
-  $('flagSummary').textContent='特定人群免费渠道（'+FLAGSHIP.filter(function(f){return f.audience!=='反代路线'}).length+' 条）';
-  $('snapshotLabel').textContent='核查快照 '+SNAPSHOT_DATE;
   var upcoming=EXPIRY_EVENTS.filter(function(e){var ms=new Date(e.expires)-Date.now();return ms>0&&ms<7*864e5});
   var alertBox=$('expiryAlert');
   if(upcoming.length){
@@ -944,14 +892,10 @@ function paintStats(){
   });
 }
 
-/* ---- flagship folded sections ---- */
-function paintFlagship(){
-  $('flagGrid').innerHTML=FLAGSHIP.filter(function(f){return f.audience!=='反代路线'}).map(cardHTML).join('');
-  $('proxyGrid').innerHTML=FLAGSHIP.filter(function(f){return f.audience==='反代路线'}).map(cardHTML).join('');
-}
-
 /* ---- search / filter / URL state ---- */
-var state={q:'',diff:'',type:'',status:'',sort:'',tier:'',china:false,flag:false};
+var state={q:'',diff:'',type:'',status:'',sort:'',tier:'',china:false,bigThree:false};
+/* 御三家：Google / OpenAI / Anthropic 官方渠道（按名称前缀匹配，排除中转站与第三方云转售） */
+function isBigThree(it){return /^(Google |OpenAI |Claude |Anthropic |Codex )/.test(it.name)}
 function haystack(it){
   return norm([it.name,it.sub,it.purpose,it.desc,it.amount,it.warn,it.alert,it.tag,it.req,it.expiry,it.status,it.tier,it.audience,it.keywords,it.baseUrl,it.noEntry,it.src,it.china?'国内直连 国产':'',it.diff==='easy'?'易 免绑卡':'中 需实名 绑卡',it.type]
     .join(' ').replace(/<[^>]+>/g,' '));
@@ -975,30 +919,30 @@ function matches(it,st){
   if(st.type&&it.type!==st.type)return false;
   if(st.status&&it.status!==st.status)return false;
   if(st.china&&!it.china)return false;
+  if(st.bigThree&&!isBigThree(it))return false;
   return true;
 }
 function poolFor(st){
-  if(st.flag||st.type==='flagship')return FLAGSHIP.filter(function(it){return matches(it,st)});
+  if(st.bigThree)return ALL.filter(function(it){return matches(it,st)});
   if(st.tier)return DATA.filter(function(it){return it.tier===st.tier&&matches(it,st)});
   if(st.china)return DATA.filter(function(it){return matches(it,st)});
   if(st.q)return ALL.filter(function(it){return matches(it,st)});
   return DATA.filter(function(it){return matches(it,st)});
 }
 function baseTotal(st){
-  if(st.flag||st.type==='flagship')return FLAGSHIP.length;
-  if(st.q&&!st.tier&&!st.china)return ALL.length;
+  if(st.bigThree||st.q||st.china)return ALL.length;
   return DATA.length;
 }
 function cloneState(patch){var o={};for(var k in state)o[k]=state[k];for(var k2 in patch)o[k2]=patch[k2];return o}
 var DIFF_L={easy:'易 · 免绑卡',medium:'中 · 需实名/绑卡'};
-var TYPE_L={free:'永久免费层',once:'一次性赠金',trial:'限时试用',flagship:'旗舰 / 特定人群'};
+var TYPE_L={free:'永久免费层',once:'一次性赠金',trial:'限时试用'};
 var SORT_L={verified:'最近核实优先',easy:'难度易到难',tier:'按等级 S→B',expiry:'到期临近优先'};
 function activeTagList(){
   var tags=[];
   if(state.q)tags.push({k:'q',label:'关键词「'+state.q+'」'});
-  if(state.flag)tags.push({k:'flag',label:'旗舰路线'});
+  if(state.china)tags.push({k:'china',label:'国模'});
+  if(state.bigThree)tags.push({k:'bigThree',label:'御三家'});
   if(state.tier)tags.push({k:'tier',label:state.tier+' 级'});
-  if(state.china)tags.push({k:'china',label:'国内直连'});
   if(state.diff)tags.push({k:'diff',label:DIFF_L[state.diff]});
   if(state.type)tags.push({k:'type',label:TYPE_L[state.type]});
   if(state.status)tags.push({k:'status',label:state.status});
@@ -1019,27 +963,26 @@ function syncChipsOverflow(){
 function updateCounts(){
   document.querySelectorAll('.chip[data-tier]').forEach(function(c){
     var t=c.dataset.tier;
-    var n=poolFor(cloneState({tier:t,flag:false,type:state.type==='flagship'?'':state.type})).length;
+    var n=poolFor(cloneState({tier:t,bigThree:false})).length;
     var label=t===''?'全部等级':t==='S'?'S · 真白嫖':t==='A'?'A · 大额赠金':'B · 小额/试用';
     c.textContent=label+'（'+n+'）';
     c.classList.toggle('dim',n===0);
     c.title=n===0?'当前其它筛选下无结果，点开可看空状态说明':'';
   });
-  var fn=poolFor(cloneState({flag:true,tier:'',type:''})).length;
-  $('flagBtn').textContent='旗舰路线（'+fn+'）';
-  $('flagBtn').classList.toggle('dim',fn===0);
-  $('flagBtn').title=fn===0?'当前其它筛选下无结果，点开可看空状态说明':'';
-  var cn=poolFor(cloneState({china:true,flag:false})).length;
-  $('chinaBtn').textContent='只看国内直连（'+cn+'）';
+  var cn=poolFor(cloneState({china:true,bigThree:false})).length;
+  $('chinaBtn').textContent='国模（'+cn+'）';
   $('chinaBtn').classList.toggle('dim',cn===0);
   $('chinaBtn').title=cn===0?'当前其它筛选下无结果，点开可看空状态说明':'';
+  var bt=poolFor(cloneState({bigThree:true,china:false})).length;
+  $('bigThreeBtn').textContent='御三家（'+bt+'）';
+  $('bigThreeBtn').classList.toggle('dim',bt===0);
+  $('bigThreeBtn').title=bt===0?'当前其它筛选下无结果，点开可看空状态说明':'';
   [['diffSel','diff'],['typeSel','type'],['statusSel','status']].forEach(function(pair){
     var sel=$(pair[0]);
     Array.prototype.forEach.call(sel.options,function(opt){
       if(!opt.dataset.base)opt.dataset.base=opt.textContent;
       if(opt.value===''){opt.textContent=opt.dataset.base;opt.disabled=false;return}
       var patch={};patch[pair[1]]=opt.value;
-      if(pair[1]==='type'&&opt.value==='flagship'){patch.flag=false;patch.tier=''}
       var n=poolFor(cloneState(patch)).length;
       opt.textContent=opt.dataset.base+'（'+n+'）';
       opt.disabled=(n===0&&sel.value!==opt.value);
@@ -1064,10 +1007,7 @@ function render(mode){
     });
   }
   $('grid').innerHTML=pool.map(cardHTML).join('');
-  var mainN=pool.filter(function(i){return i.scope==='main'}).length;
-  var flagN=pool.length-mainN;
-  $('count').textContent='找到 '+pool.length+' / 共 '+baseTotal(state)+' 条'
-    +(flagN&&mainN?'（主榜 '+mainN+' · 旗舰 '+flagN+'）':flagN?'（旗舰路线）':'');
+  $('count').textContent='找到 '+pool.length+' / 共 '+baseTotal(state)+' 条';
   if($('filterJumpText'))$('filterJumpText').textContent='筛选 · '+pool.length+' 条';
   $('empty').style.display=pool.length?'none':'block';
   $('clearQBtn').style.display=state.q?'':'none';
@@ -1089,7 +1029,7 @@ function syncURL(push){
     if(state.sort)p.set('sort',state.sort);
     if(state.tier)p.set('tier',state.tier);
     if(state.china)p.set('cn','1');
-    if(state.flag)p.set('flag','1');
+    if(state.bigThree)p.set('big3','1');
     var qs=p.toString();
     var url=(qs?'?'+qs:location.pathname)+location.hash;
     if(push)history.pushState(null,'',url);else history.replaceState(null,'',url);
@@ -1100,7 +1040,7 @@ function readURL(){
     var p=new URLSearchParams(location.search);
     state.q=p.get('q')||'';state.diff=p.get('diff')||'';state.type=p.get('type')||'';
     state.status=p.get('st')||'';state.sort=p.get('sort')||'';state.tier=p.get('tier')||'';
-    state.china=p.get('cn')==='1';state.flag=p.get('flag')==='1';
+    state.china=p.get('cn')==='1';state.bigThree=p.get('big3')==='1';
   }catch(e){}
   $('q').value=state.q;$('diffSel').value=state.diff;$('typeSel').value=state.type;
   $('statusSel').value=state.status;$('sortSel').value=state.sort;
@@ -1149,16 +1089,20 @@ window.addEventListener('popstate',function(){
 });
 function paintChips(){
   document.querySelectorAll('.chip[data-tier]').forEach(function(c){
-    var on=!state.flag&&c.dataset.tier===state.tier;
+    var on=c.dataset.tier===state.tier;
     c.classList.toggle('active',on);c.setAttribute('aria-pressed',on?'true':'false');
   });
   $('chinaBtn').classList.toggle('active',state.china);
   $('chinaBtn').setAttribute('aria-pressed',state.china?'true':'false');
-  $('flagBtn').classList.toggle('active',state.flag);
-  $('flagBtn').setAttribute('aria-pressed',state.flag?'true':'false');
+  $('bigThreeBtn').classList.toggle('active',state.bigThree);
+  $('bigThreeBtn').setAttribute('aria-pressed',state.bigThree?'true':'false');
+  document.querySelectorAll('.top-links [data-nav-filter]').forEach(function(b){
+    var on=(b.getAttribute('data-nav-filter')==='china'&&state.china)||(b.getAttribute('data-nav-filter')==='big3'&&state.bigThree);
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
 }
 function resetAll(push){
-  state={q:'',diff:'',type:'',status:'',sort:'',tier:'',china:false,flag:false};
+  state={q:'',diff:'',type:'',status:'',sort:'',tier:'',china:false,bigThree:false};
   $('q').value='';$('diffSel').value='';$('typeSel').value='';$('statusSel').value='';$('sortSel').value='';
   paintChips();render(push?'push':'replace');
 }
@@ -1180,14 +1124,22 @@ document.addEventListener('keydown',function(e){
   }
 });
 $('diffSel').addEventListener('change',function(){state.diff=this.value;render('push')});
-$('typeSel').addEventListener('change',function(){state.type=this.value;if(this.value==='flagship'){state.flag=false;state.tier='';paintChips()}render('push')});
+$('typeSel').addEventListener('change',function(){state.type=this.value;render('push')});
 $('statusSel').addEventListener('change',function(){state.status=this.value;render('push')});
 $('sortSel').addEventListener('change',function(){state.sort=this.value;render('push')});
 document.querySelectorAll('.chip[data-tier]').forEach(function(c){
-  c.addEventListener('click',function(){state.tier=c.dataset.tier;state.flag=false;if(state.type==='flagship'){state.type='';$('typeSel').value=''}paintChips();render('push')});
+  c.addEventListener('click',function(){state.tier=c.dataset.tier;paintChips();render('push')});
 });
-$('chinaBtn').addEventListener('click',function(){state.china=!state.china;paintChips();render('push')});
-$('flagBtn').addEventListener('click',function(){state.flag=!state.flag;if(state.flag)state.tier='';if(state.type==='flagship'){state.type='';$('typeSel').value=''}paintChips();render('push')});
+$('chinaBtn').addEventListener('click',function(){state.china=!state.china;if(state.china)state.bigThree=false;paintChips();render('push')});
+$('bigThreeBtn').addEventListener('click',function(){state.bigThree=!state.bigThree;if(state.bigThree)state.china=false;paintChips();render('push')});
+document.querySelectorAll('.top-links [data-nav-filter]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var key=b.getAttribute('data-nav-filter');
+    if(key==='china'){state.china=!state.china;if(state.china)state.bigThree=false}
+    else if(key==='big3'){state.bigThree=!state.bigThree;if(state.bigThree)state.china=false}
+    paintChips();render('push');goToAnchor('all',false);
+  });
+});
 /* Sticky desktop chips overflow: translate vertical wheel into horizontal scroll until edges reached */
 (function(){
   var cs=document.querySelector('.chips-scroll');
@@ -1219,7 +1171,7 @@ $('activeTags').addEventListener('click',function(e){
   var k=b.getAttribute('data-untag');
   if(k==='q'){clearTimeout(qTimer);$('q').value='';state.q=''}
   else if(k==='china')state.china=false;
-  else if(k==='flag')state.flag=false;
+  else if(k==='bigThree')state.bigThree=false;
   else if(k==='tier')state.tier='';
   else{state[k]='';var sel={diff:'diffSel',type:'typeSel',status:'statusSel',sort:'sortSel'}[k];if(sel)$(sel).value=''}
   paintChips();render('push');
@@ -1303,7 +1255,7 @@ function computeAnchorY(id){
    each later section / non-nav gap -> nearest preceding nav anchor). */
 function computeSpyTargetId(){
   var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-  var order=['all','big3','flagship','route'];
+  var order=['all','route'];
   if(window.scrollY>=maxScroll-48)return order[order.length-1];
   setScrollPad();
   var pad=parseFloat(document.documentElement.style.scrollPaddingTop)||0;
@@ -1321,7 +1273,7 @@ function computeSpyTargetId(){
 }
 function markNavActive(id){
   document.querySelectorAll('.top-links a').forEach(function(link){
-    var on=link.getAttribute('href')==='#'+id;
+    var on=!(typeof state!=='undefined'&&(state.china||state.bigThree))&&link.getAttribute('href')==='#'+id;
     link.classList.toggle('active',on);
     if(on)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
   });
@@ -1606,7 +1558,6 @@ document.addEventListener('click',function(e){
 });
 
 paintStats();
-paintFlagship();
 readURL();
 render();
 updateScrollUI();
