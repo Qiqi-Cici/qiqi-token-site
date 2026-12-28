@@ -2,25 +2,80 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>页面不存在 · 大模型 Token 羊毛福利站</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f7f2;color:#15221b;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:520px;text-align:center}
-h1{font-size:28px;margin:0 0 10px}
-p{color:#5a6a61;line-height:1.7;margin:0 0 22px}
-a{display:inline-block;background:#0e4d33;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;min-height:44px;box-sizing:border-box}
-a:focus-visible{outline:3px solid #147a4f;outline-offset:3px}
-@media (prefers-color-scheme:dark){body{background:#0f1512;color:#e6f0ea}p{color:#a8b8ae}a{background:#147a4f}}
+:root{
+  color-scheme:light;
+  --bg:#f7f7f2; --surface:#fdfcf8; --ink:#15221b; --muted:#4f6057;
+  --brand:#0e4d33; --brand-hover:#0b3f29; --on-brand:#fbfaf4;
+  --accent:#f5c542; --line:#dce1d4; --focus:#0e4d33;
+  --shadow:0 8px 28px rgba(21,34,27,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0e1713; --surface:#17241d; --ink:#e8efe9; --muted:#a7b8ad;
+    --brand:#5cc896; --brand-hover:#7ad8ab; --on-brand:#08170f;
+    --accent:#f5c542; --line:#293c30; --focus:#f5c542;
+    --shadow:0 8px 28px rgba(3,10,6,.4);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  background:var(--bg);color:var(--ink);padding:24px 16px;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+main{
+  width:100%;max-width:480px;background:var(--surface);border:1px solid var(--line);
+  border-top:4px solid var(--brand);border-radius:18px;padding:34px 28px 30px;
+  box-shadow:var(--shadow);text-align:center;
+}
+.brand-mark{width:56px;height:56px;border-radius:14px;margin:0 auto 16px;display:block}
+.code{margin:0;font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:28px;line-height:1.25;margin:6px 0 12px;letter-spacing:-.02em}
+p{color:var(--muted);font-size:15px;line-height:1.75;margin:0 auto 24px;max-width:360px}
+.actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:800;
+  padding:11px 22px;border-radius:10px;font-size:15.5px;
+  transition:background-color .2s ease,transform .2s cubic-bezier(.22,1,.36,1);
+}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-primary:active{transform:scale(.985)}
+.btn-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  color:var(--brand);text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:8px 16px;border-radius:9px;border:1px solid var(--line);
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.btn-link:hover{border-color:var(--brand)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (max-width:420px){
+  main{padding:28px 20px 24px}
+  h1{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
 <main>
+<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0e4d33"/><circle cx="32" cy="32" r="19" fill="#f5c542"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0e4d33" text-anchor="middle">T</text></svg>
+<p class="code">404 · 未找到页面</p>
 <h1>这个页面不存在</h1>
-<p>链接可能已经过期或写错了。免费额度清单还在首页，逐家标注了核实状态与到期日。</p>
-<a href="/">回到福利站首页</a>
+<p>链接可能已经过期或写错了。免费额度清单还在首页，逐家标注了核实状态与到期日，欢迎回到地图继续找额度。</p>
+<div class="actions">
+<a class="btn-primary" href="/">回到福利站首页</a>
+<a class="btn-link" href="/?#all">直达搜索榜单</a>
+</div>
 </main>
 </body>
 </html>
