@@ -654,7 +654,7 @@ html{scroll-padding-top:76px}
 <header class="topbar"><div class="wrap topbar-in">
 <a class="logo" href="#top" aria-label="大模型 Token 羊毛福利站 · 回到顶部"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="14" fill="#0e4d33"/><circle cx="32" cy="32" r="19" fill="#f5c542"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0e4d33" text-anchor="middle">T</text></svg></span><span class="logo-text">Token 羊毛福利站</span></a>
 <nav class="top-links" aria-label="页面目录">
-<a href="#all">搜索福利</a><button type="button" class="top-filter" data-nav-filter="china" aria-pressed="false">国模</button><button type="button" class="top-filter" data-nav-filter="big3" aria-pressed="false">御三家</button><a href="#route">薅法路线</a>
+<button type="button" class="top-filter" data-nav-filter="china" aria-pressed="false">国模</button><button type="button" class="top-filter" data-nav-filter="big3" aria-pressed="false">御三家</button><a href="#route">薅法路线</a>
 </nav>
 </div></header>
 
@@ -1281,26 +1281,18 @@ function computeAnchorY(id){
   return Math.max(0,Math.min(maxScrollTop(),Math.round(docTop-pad)));
 }
 /* Position-based scrollspy: single source of truth for .active & aria-current.
-   Rules: near page bottom -> #route; otherwise the latest nav section whose
-   natural document top passed the reading line (Hero -> #all, main list -> #all,
-   each later section / non-nav gap -> nearest preceding nav anchor). */
+   Rules: top of page / search area -> no active anchor; once the reading line
+   passes #route (or page bottom is reached) -> #route. */
 function computeSpyTargetId(){
   var maxScroll=document.documentElement.scrollHeight-window.innerHeight;
-  var order=['all','route'];
-  if(window.scrollY>=maxScroll-48)return order[order.length-1];
+  if(window.scrollY>=maxScroll-48)return 'route';
   setScrollPad();
   var pad=parseFloat(document.documentElement.style.scrollPaddingTop)||0;
   var line=window.scrollY+Math.max(pad+40,window.innerHeight*0.25);
-  var best='all';
-  for(var i=0;i<order.length;i++){
-    var el=$(order[i]);
-    if(!el)continue;
-    var top=(order[i]==='all'&&el.nextElementSibling)
-      ? el.nextElementSibling.getBoundingClientRect().top+window.scrollY-el.offsetHeight
-      : el.getBoundingClientRect().top+window.scrollY;
-    if(line>=top-1)best=order[i];
-  }
-  return best;
+  var routeEl=$('route');
+  if(!routeEl)return '';
+  var top=routeEl.getBoundingClientRect().top+window.scrollY;
+  return line>=top-1?'route':'';
 }
 function markNavActive(id){
   document.querySelectorAll('.top-links a').forEach(function(link){
