@@ -261,9 +261,9 @@ td:first-child{font-weight:900;white-space:nowrap;color:var(--accent-hi)}
 .note-box li strong{color:var(--ink)}
 
 /* footer */
-footer{padding:34px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:32px;line-height:1.85}
+footer{padding:22px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:32px;line-height:1.85}
 footer p{margin:0}
-footer .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+footer .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 footer .foot-links{display:flex;gap:14px;align-items:center;flex-direction:row}
 
 /* toast & backtop */
@@ -503,7 +503,6 @@ dialog.wechat-dialog[open]::backdrop{animation:backdrop-in .24s ease both}
 </ul></div></section>
 
 <footer>
-<p>2026-12-31 同步核查，并对比社区源 hao.bx9y.com.cn/tokens 的线索筛选上站（社区源仅作线索，未整站照抄；部分链接为邀请链接，第三方 / 社区线索的邀请参数已去除）。未标「已核实可领」的条目，额度以官方页 / 到账为准，领取前先小额验证。免费政策变动频繁且常不预告，领取前请在对应控制台再次确认。本站不提供任何绕过地区限制的方法，不提供账号交易、代充或共享账号服务。</p>
 <div class="foot-row"><span>大模型 Token 羊毛福利站 · 免费额度地图</span><div class="foot-links"><button type="button" class="link" data-open-wechat>一起交流</button><a class="link" href="#top">回到顶部 ↑</a></div></div>
 </footer>
 </main>
@@ -594,13 +593,11 @@ function cardHTML(it){
   if(it.scope==='flagship')badges+='<span class="badge badge-x">旗舰路线 · '+esc(it.audience||'')+'</span>';
   if(it.tag)badges+='<span class="badge badge-c">'+esc(it.tag)+'</span>';
   if(isStale(it))badges+='<span class="badge badge-x">超30天未复核</span>';
-  if(it.status==='已核实可领'||it.status==='手动领')badges+='<span class="badge '+statusClass(it.status)+'">'+esc(it.status)+'</span>';
   badges+='<span class="badge '+tierClass(it.tier)+'">'+esc(it.tier)+(it.scope==='flagship'?'':' 级')+'</span>';
   var base=it.baseUrl?'<div class="basebox"><code>'+esc(it.baseUrl)+'</code><button type="button" class="copy-btn" data-copy="'+esc(it.baseUrl)+'" aria-label="复制 '+esc(it.name)+' 的 API 基址">复制基址</button></div>':'';
   var entry='';
   if(it.url){
     entry='<a class="claim-btn" href="'+esc(it.url)+'" target="_blank" rel="noopener" aria-label="去领取 '+esc(it.name)+'（新窗口打开）">去领取 <span aria-hidden="true">↗</span></a>';
-    if(it.extraLinks)entry+='<span class="source">'+it.extraLinks+'</span>';
   }else if(it.noEntry){
     entry='<div class="no-entry">'+esc(it.noEntry)+'</div>';
   }
@@ -1088,9 +1085,9 @@ function handleWechatHash(){
   return false;
 }
 
-/* New Year fireworks: 2027-01-01 00:00:00–23:59:59 China Standard Time (UTC+8) only */
+/* New Year fireworks: 2026-12-31 00:00:00 – 2027-01-02 00:00:00 China Standard Time (UTC+8) */
 var nyFx=(function(){
-  var START=Date.UTC(2026,11,31,16,0,0),END=Date.UTC(2027,0,1,16,0,0);
+  var START=Date.UTC(2026,11,30,16,0,0),END=Date.UTC(2027,0,1,16,0,0);
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var banner=$('nyBanner'),closeBtn=$('nyCloseBtn'),fireBtn=$('nyFireBtn');
   var canvas=null,ctx=null,w=0,h=0,raf=0,looping=false,active=false,spawnTimer=null,boundaryTimer=null,volleyTimers=[];
